@@ -221,6 +221,28 @@ footer details{margin-top:15px;border-top:1px solid #3955618f;color:#a6babc;line
 footer summary{display:flex;align-items:center;gap:12px;font-size:14px;padding:17px 0 8px}
 footer details p{font-size:13px;margin-top:8px}
 footer details a,.vid-error a{text-decoration:underline;text-underline-offset:4px}
+.support-link,.support-nav>a:last-child,.support-back{color:var(--gold);text-decoration:underline;text-underline-offset:.25em}
+.support-page{min-height:100vh;background:radial-gradient(ellipse at 60% 0,#173843,var(--night) 60%)}
+.support-nav,.support-sheet{width:min(calc(100% - 36px),680px);margin-inline:auto}
+.support-nav{gap:16px;flex-wrap:wrap;padding-block:12px}
+.support-nav .brand{white-space:normal;font-size:clamp(16px,3vw,23px)}
+.support-sheet{padding-block:clamp(24px,6vw,65px) 55px}
+.support-sheet h1{font-size:clamp(32px,6vw,54px);line-height:1.21;letter-spacing:.03em}
+.support-status{margin:12px 0 24px;color:var(--gold);font-weight:650}
+.support-sheet table{width:100%;border-collapse:collapse;line-height:1.45}
+.support-sheet th,.support-sheet td{padding:.8rem .35rem;border-bottom:1px solid var(--line);text-align:left}
+.support-sheet thead{color:var(--fog);font-size:.875rem}
+.support-sheet tbody th{font-weight:550}
+.support-sheet td,.support-sheet thead th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.support-custom{margin-top:24px;padding-bottom:24px}
+.support-custom h2{font-size:clamp(21px,4vw,27px);margin-bottom:6px}
+.support-custom p{color:var(--fog)}
+#amount-preview label{display:block;margin:12px 0 5px}
+.support-input{display:flex;gap:8px;flex-wrap:wrap}
+.support-input input,.support-input button{min-height:44px;border:1px solid var(--line);border-radius:4px;padding:7px 10px;font:inherit}
+.support-input input{flex:1;min-width:9ch;color:var(--ivory);background:var(--deep)}
+.support-input button{color:var(--deep);background:var(--gold);border-color:var(--gold)}
+#amount-preview output{display:block;min-height:1.75em;margin-top:6px;color:var(--gold)}
 dialog{background:#0c1b24;color:var(--ivory);max-width:min(1080px,93vw,144vh);width:100%;padding:0;max-height:96svh;border:1px solid #beac848c;border-radius:4px}
 body:has(dialog[open]){overflow:hidden}
 dialog::backdrop{background:#040d13eb}
