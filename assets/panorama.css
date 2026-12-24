@@ -1,0 +1,201 @@
+/* Concept paintings are read in order on paper, with the river in the margins. */
+#river .trilogy {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(62px, 7.4vw, 104px);
+  margin-block: clamp(28px, 4vw, 54px) 18px;
+  padding-block: 23px 54px;
+}
+
+#river .trilogy > .part {
+  --panorama-ink: #49756c;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+#river .trilogy > .part:nth-of-type(2) { --panorama-ink: #516d82; }
+#river .trilogy > .part:nth-of-type(3) { --panorama-ink: #9a5f45; }
+
+#river .trilogy .land {
+  grid-column: 1 / -2;
+  aspect-ratio: 2.397;
+  outline: 1px solid color-mix(in srgb, var(--panorama-ink) 48%, transparent);
+  outline-offset: 5px;
+}
+
+#river .trilogy .part:nth-of-type(2) .land { grid-column: 2 / -1; }
+#river .trilogy .land img { object-position: center; transform: none; }
+#river .trilogy .land::after {
+  background: linear-gradient(12deg, #071e29da 0%, #071e2960 28%, transparent 63%);
+  pointer-events: none;
+}
+
+#river .trilogy .part-name {
+  left: clamp(19px, 5.5%, 66px);
+  bottom: clamp(17px, 9.6%, 45px);
+  max-width: 76%;
+}
+
+#river .trilogy .part-name span {
+  display: block;
+  font-size: clamp(12px, 1.08vw, 16px);
+  color: #ffedbd;
+}
+
+#river .trilogy .part-name h3 {
+  margin-top: 5px;
+  font-size: clamp(34px, 4vw, 62px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+#river:lang(en) .trilogy .part-name h3 { font-size: clamp(29px, 3.65vw, 58px); }
+#river .trilogy .concept {
+  top: clamp(9px, 2.4%, 16px);
+  right: clamp(9px, 1.9%, 22px);
+  color: #fff8e6;
+  background: #112533da;
+}
+
+#river .trilogy .part-open svg {
+  /* This icon sits inside the pre-existing, full-image gallery button. */
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  margin: 0 clamp(9px, 2.3%, 29px) clamp(9px, 2.3%, 29px) 0;
+}
+
+#river .trilogy .part-body {
+  grid-column: 6 / -2;
+  justify-self: end;
+  width: min(100%, 33rem);
+  padding: clamp(22px, 3vw, 42px) 0 0 clamp(14px, 1.75vw, 26px);
+}
+
+#river .trilogy .part:nth-of-type(2) .part-body {
+  grid-column: 2 / 8;
+  justify-self: start;
+  padding-inline: 0 clamp(14px, 1.75vw, 26px);
+}
+
+#river .trilogy .part-body::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  margin-bottom: 10px;
+  background: var(--panorama-ink);
+}
+
+#river .trilogy .part-body h4 {
+  margin: 0 0 7px;
+  font-size: clamp(22px, 2vw, 31px);
+  line-height: 1.35;
+}
+
+#river .trilogy .part-body p {
+  font-size: clamp(15px, 1.18vw, 17px);
+  line-height: 1.86;
+  overflow-wrap: break-word;
+}
+
+#river .trilogy :is(.panorama-channel, .panorama-boat, .panorama-weather) {
+  position: absolute;
+  pointer-events: none;
+}
+
+#river .trilogy .panorama-channel {
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  mask-image: linear-gradient(transparent, #000 1.6%, #000 97.8%, transparent);
+}
+
+#river .trilogy .panorama-wash { stroke: #739d88; stroke-width: 13; opacity: .14; }
+#river .trilogy .panorama-eddy { stroke: #3c7c77; stroke-width: .75; opacity: .35; }
+#river .trilogy .panorama-bed { stroke: #4b7f73; stroke-width: 1.4; opacity: .45; }
+#river .trilogy .panorama-wake { stroke: #427878; stroke-width: 1.55; opacity: .58; }
+
+#river .trilogy .panorama-boat {
+  top: 0;
+  left: 0;
+  width: clamp(46px, 4.4vw, 65px);
+  height: auto;
+  aspect-ratio: 1;
+  background: url('../media/boat.webp') center / contain no-repeat;
+  z-index: 1;
+}
+
+#river .trilogy .panorama-weather {
+  inset: -18px;
+  opacity: 0;
+  transform: translateY(var(--weather-y, 0));
+}
+
+#river .trilogy .part:nth-of-type(1) .panorama-weather {
+  background: repeating-linear-gradient(117deg, transparent 0 22px, #eaf6f4b0 23px, transparent 24px 41px);
+  mask-image: radial-gradient(ellipse 64% 64% at 39% 12%, #000 31%, transparent 79%);
+}
+
+#river .trilogy .part:nth-of-type(2) .panorama-weather {
+  background:
+    radial-gradient(circle at 24% 17%, #e8f5ff 1px, transparent 2.4px) 0 0 / 59px 54px,
+    radial-gradient(circle at 64% 65%, #e8f5ffd0 .65px, transparent 1.7px) 13px 3px / 39px 66px;
+  mask-image: linear-gradient(#000, #0009 38%, transparent 75%);
+}
+
+#river .trilogy .part:nth-of-type(3) .panorama-weather {
+  background: repeating-linear-gradient(155deg, transparent 5px 32px, #fff6cf8a 33px, transparent 35px 55px);
+  mask-image: radial-gradient(ellipse 61% 35% at 59% 79%, #000 0%, transparent 75%);
+}
+
+@media (max-width: 820px) {
+  #river .trilogy {
+    gap: clamp(53px, 10vw, 77px);
+    padding-block: 17px 35px;
+    margin-block: 26px 14px;
+  }
+
+  #river .trilogy > .part { grid-template-columns: clamp(21px, 5.8vw, 32px) minmax(0, 1fr); }
+  #river .trilogy .part:nth-of-type(n) .land {
+    grid-column: 2;
+    aspect-ratio: 2.1;
+    outline-offset: 3px;
+  }
+
+  #river .trilogy .part:nth-of-type(n) .part-body {
+    grid-column: 2;
+    justify-self: start;
+    padding: 21px 2px 0;
+  }
+
+  #river .trilogy .part-name { left: 6%; bottom: 11%; }
+  #river .trilogy .part-name h3 { font-size: clamp(24px, 6vw, 38px); }
+  #river:lang(en) .trilogy .part-name h3 { font-size: clamp(22px, 5.5vw, 34px); }
+  #river .trilogy .part-body h4 { font-size: clamp(20px, 4.8vw, 25px); }
+  #river .trilogy .part-name span { font-size: clamp(11px, 3.2vw, 14px); }
+  #river .trilogy .concept { font-size: 11px; }
+  #river .trilogy .part-open svg { width: 38px; height: 38px; padding: 8px; }
+  #river .trilogy .panorama-wash { stroke-width: 7; }
+  #river .trilogy .panorama-boat { width: clamp(29px, 8.4vw, 42px); }
+}
+
+@media (max-width: 480px) {
+  #river .trilogy .part:nth-of-type(n) .land { aspect-ratio: 1.77; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #river .trilogy :is(.panorama-weather, .panorama-wake) { display: none; }
+}
+
+@media print {
+  #river .trilogy { display: block; padding: 0; }
+  #river .trilogy > .part { break-inside: avoid; margin-block: 24px; }
+  #river .trilogy :is(.panorama-channel, .panorama-boat, .panorama-weather) { display: none; }
+}
